@@ -1,0 +1,8 @@
+  <!-- demo-wazuh: bloquea durante 10 minutos la IP que hace fuerza bruta SSH -->
+  <!-- 5712: fuerza bruta con usuario inexistente; 5720: varios fallos con usuario real -->
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>5712,5720</rules_id>
+    <timeout>600</timeout>
+  </active-response>

@@ -1,0 +1,3 @@
+# Se descarga con ./demo.sh instalar (despliegue oficial + certificados)
+wazuh-docker/
+.tmp-manager.conf

@@ -1,0 +1,22 @@
+# Se copia junto al docker-compose.yml oficial de wazuh-docker/single-node,
+# así que Docker Compose lo carga solo y todo comparte la misma red.
+services:
+  victima:
+    build:
+      context: ../../demo/victima
+      args:
+        WAZUH_VERSION: "4.14.11"
+    hostname: victima
+    restart: unless-stopped
+    environment:
+      - WAZUH_MANAGER=wazuh.manager
+    cap_add:
+      - NET_ADMIN        # para que Active Response pueda añadir reglas de iptables
+    depends_on:
+      - wazuh.manager
+
+  atacante:
+    build: ../../demo/atacante
+    profiles: ["ataque"] # no arranca con "up"; se lanza con ./demo.sh ataque
+    depends_on:
+      - victima
